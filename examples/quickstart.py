@@ -1,10 +1,18 @@
 """Minimal end-to-end example. Run with: uv run python examples/quickstart.py"""
 
-from exa_project import answer, search
+import asyncio
 
-results = search("best open-source vector databases", num_results=5, highlights=True)
-for r in results.results:
-    print(r.title, "-", r.url)
+from exa_project import ExaMCP
 
-resp = answer("What is Exa.ai?")
-print("\n", resp.answer)
+
+async def main() -> None:
+    async with ExaMCP() as exa:  # one session, several calls
+        resp = await exa.advanced_search("open-source vector databases", num_results=5,
+                                         include_domains=["github.com"])
+        for r in resp["results"]:
+            print(r["title"], "-", r["url"])
+
+        print(await exa.fetch(resp["results"][0]["url"], max_characters=1000))
+
+
+asyncio.run(main())

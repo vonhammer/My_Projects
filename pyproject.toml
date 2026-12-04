@@ -5,7 +5,8 @@ description = "Python client and CLI for the Exa search API"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "exa-py>=2.30.0",
+    "httpx2>=2.14.0",
+    "mcp>=2.3.0",
     "python-dotenv>=1.2.4",
 ]
 
